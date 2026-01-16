@@ -1,0 +1,428 @@
+@charset "UTF-8";
+/**
+  Нормализация блочной модели
+ */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/**
+  Убираем внутренние отступы слева тегам списков,
+  у которых есть атрибут class
+ */
+:where(ul, ol):where([class]) {
+  padding-left: 0;
+}
+
+/**
+  Убираем внешние отступы body и двум другим тегам,
+  у которых есть атрибут class
+ */
+body,
+:where(blockquote, figure, fieldset):where([class]) {
+  margin: 0;
+}
+
+/**
+  Убираем внешние отступы вертикали нужным тегам,
+  у которых есть атрибут class
+ */
+:where(h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl):where([class]) {
+  margin-block: 0;
+}
+
+:where(dd[class]) {
+  margin-left: 0;
+}
+
+:where(fieldset[class]) {
+  padding: 0;
+  border: none;
+}
+
+/**
+  Убираем стандартный маркер маркированному списку,
+  у которого есть атрибут class
+ */
+:where(ul[class]) {
+  list-style: none;
+}
+
+:where(address[class]) {
+  font-style: normal;
+}
+
+/**
+  Обнуляем вертикальные внешние отступы параграфа,
+  объявляем локальную переменную для внешнего отступа вниз,
+  чтобы избежать взаимодействие с более сложным селектором
+ */
+p {
+  --paragraphMarginBottom: 24px;
+  margin-block: 0;
+}
+
+/**
+  Внешний отступ вниз для параграфа без атрибута class,
+  который расположен не последним среди своих соседних элементов
+ */
+p:where(:not([class]):not(:last-child)) {
+  margin-bottom: var(--paragraphMarginBottom);
+}
+
+/**
+  Упрощаем работу с изображениями и видео
+ */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/**
+  Наследуем свойства шрифт для полей ввода
+ */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+html {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  height: 100%;
+  /**
+    Плавный скролл
+   */
+  scroll-behavior: smooth;
+}
+
+body {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  min-height: 100%;
+  /**
+    Унифицированный интерлиньяж
+   */
+  line-height: 1.5;
+}
+
+/**
+  Нормализация высоты элемента ссылки при его инспектировании в DevTools
+ */
+a:where([class]) {
+  display: inline-flex;
+}
+
+/**
+  Курсор-рука при наведении на элемент
+ */
+button,
+label {
+  cursor: pointer;
+}
+
+/**
+  Убирает серую подсветку при тапе на мобильных устройствах (iOS/Android)
+ */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут fill со значением 'none' или начинается с 'url')
+ */
+:where([fill]:not([fill=none],
+[fill^=url])) {
+  fill: currentColor;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут stroke со значением 'none')
+ */
+:where([stroke]:not([stroke=none],
+[stroke^=url])) {
+  stroke: currentColor;
+}
+
+/**
+  Чиним баг задержки смены цвета при взаимодействии с svg-элементами
+ */
+svg * {
+  transition-property: fill, stroke;
+}
+
+/**
+  Приведение рамок таблиц в классический 'collapse' вид
+ */
+:where(table) {
+  border-collapse: collapse;
+  border-color: currentColor;
+}
+
+/**
+  Удаляем все анимации и переходы для людей,
+  которые предпочитают их не использовать
+ */
+/*
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}*/
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("../fonts/Roboto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto-SemiBold";
+  src: url("../fonts/Roboto-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito-SemiBold";
+  src: url("../fonts/Nunito-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Quicksand-SemiBold";
+  src: url("../fonts/Quicksand-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Quicksand-Medium";
+  src: url("../fonts/Quicksand-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  padding-inline: var(--container-padding-x);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(100%) !important;
+  clip: rect(0 0 0 0) !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 767px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .visible-mobile {
+    display: none !important;
+  }
+}
+
+:root {
+  --dark-color: #16133D;
+  --light-color: #FFFFFF;
+  --green-color: #3DB370;
+  --gray-color: #E5EAF4;
+  --alt-gray-color: #EFEEF3;
+  --dark-blue-color: #7690A8;
+  --border: 1px solid var(--gray-color);
+  --border-radius: 8px;
+  --border-radius-large: 16px;
+  --container-width: 1440px;
+  --container-padding-x: 135px;
+}
+
+body {
+  transition-duration: 0.2s;
+}
+
+.logo {
+  display: flex;
+  column-gap: 13px;
+  align-items: center;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .logo:hover {
+    opacity: 0.8;
+  }
+}
+@media (hover: none) {
+  .logo:active {
+    opacity: 0.8;
+  }
+}
+.logo__title {
+  font-family: Quicksand-Medium, sans-serif;
+  font-size: 35px;
+  color: var(--dark-color);
+}
+.logo__title--light {
+  color: var(--light-color);
+}
+
+.header__inner {
+  padding-block: 25px;
+}
+.header__line {
+  border-bottom: 1px solid var(--gray-color);
+}
+
+.experience__inner {
+  padding-block: 100px;
+}
+.experience__eyebrow {
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 16px;
+  color: var(--dark-blue-color);
+  margin-bottom: 15px;
+}
+.experience__title {
+  font-family: Nunito-SemiBold, sans-serif;
+  font-size: 40px;
+  letter-spacing: 0.2px;
+  color: var(--dark-color);
+  margin-bottom: 40px;
+}
+.experience__card-list {
+  display: flex;
+  column-gap: 30px;
+}
+.experience__card-item {
+  padding: 40px;
+  border: var(--border);
+  border-radius: var(--border-radius);
+}
+@media (hover: hover) {
+  .experience__card-item:hover {
+    border-color: var(--green-color);
+  }
+}
+@media (hover: none) {
+  .experience__card-item:active {
+    border-color: var(--green-color);
+  }
+}
+.experience__card-item:hover .experience__card-icon {
+  filter: hue-rotate(-80deg);
+}
+.experience__card-icon-wrapper {
+  width: 64px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  border: var(--border);
+  border-radius: var(--border-radius-large);
+  margin-bottom: 30px;
+}
+.experience__card-title {
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 24px;
+  color: var(--dark-color);
+  margin-bottom: 15px;
+}
+.experience__card-text {
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 16px;
+  color: var(--dark-color);
+  margin-bottom: 30px;
+}
+.experience__card-link {
+  font-family: Roboto-SemiBold, sans-serif;
+  font-size: 16px;
+  color: var(--green-color);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .experience__card-link:hover {
+    opacity: 0.8;
+  }
+}
+@media (hover: none) {
+  .experience__card-link:active {
+    opacity: 0.8;
+  }
+}
+
+.footer {
+  background-color: var(--dark-color);
+}
+.footer__inner {
+  padding-block: 40px;
+}
+.footer__logo {
+  margin-bottom: 40px;
+}
+.footer__social-list {
+  display: flex;
+  column-gap: 10px;
+}
+.footer__social-list-item {
+  width: 38px;
+  aspect-ratio: 1;
+  border: 2px solid var(--alt-gray-color);
+  border-radius: 5px;
+  background-color: var(--alt-gray-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .footer__social-list-item:hover {
+    border-color: var(--green-color);
+  }
+}
+@media (hover: none) {
+  .footer__social-list-item:active {
+    border-color: var(--green-color);
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */

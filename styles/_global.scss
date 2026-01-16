@@ -1,0 +1,22 @@
+@use 'utils' as *;
+
+:root {
+  --dark-color: #16133D;
+  --light-color: #FFFFFF;
+  --green-color: #3DB370;
+  --gray-color: #E5EAF4;
+  --alt-gray-color: #EFEEF3;
+  --dark-blue-color: #7690A8;
+
+  --border: 1px solid var(--gray-color);
+  --border-radius: 8px;
+  --border-radius-large: 16px;
+
+  --container-width: 1440px;
+  --container-padding-x: 135px;
+}
+
+body {
+  transition-duration: 0.2s;
+}
+

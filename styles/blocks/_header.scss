@@ -1,0 +1,10 @@
+.header {
+
+  &__inner {
+    padding-block: 25px;
+  }
+
+  &__line {
+    border-bottom: 1px solid var(--gray-color);
+  }
+}

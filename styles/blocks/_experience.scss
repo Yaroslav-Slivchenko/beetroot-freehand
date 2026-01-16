@@ -1,0 +1,80 @@
+@use '../utils' as *;
+
+.experience {
+
+  &__inner {
+    padding-block: 100px;
+  }
+
+  &__eyebrow {
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 16px;
+    color: var(--dark-blue-color);
+    margin-bottom: 15px;
+  }
+
+  &__title {
+    font-family: Nunito-SemiBold, sans-serif;
+    font-size: 40px;
+    letter-spacing: 0.2px;
+    color: var(--dark-color);
+    margin-bottom: 40px;
+  }
+
+  &__card-list {
+    display: flex;
+    column-gap: 30px;
+  }
+
+  &__card-item {
+    padding: 40px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+
+    @include hover {
+      border-color: var(--green-color);
+    }
+
+
+    &:hover .experience__card-icon {
+      filter: hue-rotate(-80deg);
+    }
+  }
+
+  &__card-icon-wrapper {
+    width: 64px;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    border: var(--border);
+    border-radius: var(--border-radius-large);
+    margin-bottom: 30px;
+  }
+
+  &__card-title {
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 24px;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+  }
+
+  &__card-text {
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 16px;
+    color: var(--dark-color);
+    margin-bottom: 30px;
+  }
+
+  &__card-link {
+    font-family: Roboto-SemiBold, sans-serif;
+    font-size: 16px;
+    color: var(--green-color);
+    text-decoration: none;
+
+    @include hover {
+      opacity: 0.8;
+    }
+  }
+
+}
+

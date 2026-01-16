@@ -1,0 +1,35 @@
+@use '../utils' as *;
+
+.footer {
+  background-color: var(--dark-color);
+
+  &__inner {
+    padding-block: 40px;
+  }
+
+  &__logo {
+    margin-bottom: 40px;
+  }
+
+  &__social-list {
+    display: flex;
+    column-gap: 10px;
+  }
+
+  &__social-list-item {
+    width: 38px;
+    aspect-ratio: 1;
+    border: 2px solid var(--alt-gray-color);
+    border-radius: 5px;
+    background-color: var(--alt-gray-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+
+    @include hover {
+      border-color: var(--green-color);
+    }
+  }
+
+}
